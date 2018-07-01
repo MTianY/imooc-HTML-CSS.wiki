@@ -262,5 +262,81 @@ span {
 }
 ```
 
+### 三.CSS 继承、重叠和特殊性及重要性
+
+##### 1.继承
+
+css 的某些样式是具有继承性的,那么什么是继承呢?继承是一种规则,它允许样式不仅应用于某个特定 html 标签元素,而且应用于其后代.
+
+- 有些 css 样式是**不具备继承性的**如:
+    - border: 1px solid red; 
+
+##### 2.特殊性
+
+如果为同一个元素设置了不同的 css 样式代码,那么元素会**根据权值的大小启用权值高**的 css 样式.如下代码:
+
+```html
+<p class="first">nindndanignd,<span>ddga</span>dagag.</p>
+p {color:red;}
+.first {color:green;}
+```
+
+上面 `p` 和`.first` 都匹配到了 p 这个标签上,结果为 green.
+
+**权值的规则**
+
+- `标签`的权值为`1`.
+- `类选择符`的权值为`10`.
+- `ID` 选择符的权值最高位`100`.
+- 注意:继承也有权值但很低,有的文献提出它只有0.1.所以可以理解为继承的权值最低.
+
+```css
+p{color:red;}   /* 权值为1 */
+
+p span{color: green;}  /*权值为1+1=2*/
+
+.warning{color: white;} /*权值为10*/
+
+p span.warning{color: purple;} /* 权值为1+1+10=12*/
+
+#footer .note p{color:yellow;} /*权值为100+10+1=111*/
+```
+
+##### 3.层叠
+
+如果在 html 文件中对于同一个元素可以有多个 css 样式存在并且这多个 css 样式具有**相同权重值**怎么办?
+
+**层叠**就是在 html 文件中对于同一个元素可以有多个 css 样式存在,当有权值相同的样式存在时,会根据这些 css 样式的`前后顺序`来决定,处于最后面的 css 样式会被应用.如:
+
+```css
+p {color:red;}
+p{color:green;}
+<p class="first">三年的娘娘<span>nindon</span>doeng.</p>
+```
+
+最后p 中的文本会设置为 green.
+
+- css 样式的优先级
+    - 内联样式表(标签内部) > 嵌入样式表(当前文件中) > 外部样式表(外部文件中).
+
+##### 4.重要性
+
+有些特殊情况,需要为某些样式设置最高权值.这时可以使用**! important** 来解决.
+
+```css
+p{color:red!important;}
+p{color:green;}
+<p class="first">三年级时，我还是一个<span>胆小如鼠</span>的小女孩。</p>
+```
+
+这时 p 段落中的文本会显示 red 红色.
+
+- 注意
+    - `!important`要写在分号的前面. 
+
+
+
+
+
 
 
