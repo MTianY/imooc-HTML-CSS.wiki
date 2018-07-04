@@ -841,6 +841,102 @@ fixed: 表示固定定位,与 absolute 定位类型类似,但它相对移动的�
 
 `这样 box2就可以相对于父元素 box1定位了`
 
+### 七. CSS 代码缩写,占用更少的带宽...
+
+##### 1.盒子模型代码简写
+
+设置内边距,外边距,边框时,因为是上右下左.所以有几种情况可以缩写:(padding/border 同 margin 写法)
+
+- top/right/bottom/left 值相同
+
+```css
+margin: 10px 10px 10px 10px;
+```
+
+可以简写为
+
+```css
+margin: 10px;
+```
+
+- 如果 top 和 bottom 相同.然后 right 和 left 相同.
+
+```css
+margin:10px 20px 10px 20px;
+```
+
+可简写为:
+
+```css
+margin: 10px 20px;
+```
+
+- 如果 left 和 right 值相同,如下
+
+```css
+margin: 10px 20px 30px 20px;
+```
+
+可简写为
+
+```css
+margin:10px 20px 30px;
+```
+
+##### 2.颜色值缩写
+
+颜色的 css 样式也可以缩写.当设置的颜色是16进制的色彩值时,如果每两位的值相同,可以缩写一半.
+
+- 如
+
+```css
+p{color:#000000}
+```
+
+可以缩写为:
+
+```css
+p{color:#000}
+```
+
+- 如
+
+```css
+p{color:#336699}
+```
+
+可以缩写为:
+
+```css
+p{color:#369}
+```
+
+##### 3.字体缩写
+
+网页中字体 css 样式代码也有它自己的缩写方式.如
+
+```css
+body {
+    font-style:italic;
+    font-variant:small-caps;
+    font-weight:bold;
+    font-size:12px;
+    line-height:1.5em;
+    font-family:"宋体",sans-serif;
+}
+```
+
+缩写为
+
+```css
+body {
+    font:italic small-caps bold 12px/1.5em "宋体",sans-serif;
+}
+```
+
+- 注意
+    - 使用这一简写方式至少要指定`font-size`和`font-family`属性,其他的属性(如`font-weight`,`font-style`,`font-variant`,`line-height`)如未指定将自动使用默认值.
+    - 缩写`font-size`与` line-height` 中间要加入`"/"`斜杠.
 
 
 
