@@ -544,6 +544,303 @@ div{
     - 和其他元素都在一行上.
     - 元素的高度,宽度,行高以及顶和底边距都可设置. 
 
+##### 5.什么是盒子模型?
+
+块标签都具备盒子模型的特征.
+
+![](media/15304552725493/15307137173718.jpg)
+
+##### 6.盒子模型--边框(一)
+
+盒子模型的**边框**就是围绕着**内容**及**补白**的线,这条线你可以设置他的**粗细、样式**和**颜色**(边框的三个属性)
+
+- 如:为 div 设置边框粗细为2px、样式为实心的、颜色为红色的边框:
+
+```css
+div {
+    border:2px solid red;
+}
+```
+
+上面是 border 代码的缩写形式,可以分开写:
+
+```css
+div {
+    border-width:2px;
+    border-style:solid;
+    border-color:red;
+}
+```
+
+**注意:**
+
+- `border-style(边框样式)`常见的样式有:
+    - dashed(虚线)
+    - dotted(点线)
+    - solid(实线) 
+- `border-color(边框颜色)`样色可以设置十六进制颜色
+- `border-width(边框宽度)`中的宽度也可以设置为:
+    - thin
+    - medium
+    - thick(不常用) 
+    - px(像素.最常用的)
+
+##### 7.盒子模型--边框(二)
+
+如果想为 p 标签**单独**设置**下边框**,而其他三边都不设置边框样式怎么办?css 样式宏允许只为一个方向的边框设置样式:
+
+```css
+// border-top
+// border-left
+// border-right
+div{border-bottom:1px solid red;}
+```
+
+##### 8.盒子模型--宽度和高度
+
+css 内定义的宽(weight)和高(height), 指的是填充以里的**内容范围**.
+因此一个**元素实际宽度**(盒子的宽度) = 左边界+左边框+左填充+内容宽度+右填充+有边框+右边界.(高度同理)
+
+![](http://img.mukewang.com/539fbb3a0001304305570259.jpg)
+
+- 例
+
+```css
+div {
+    width:200px;
+    padding:20px;
+    border:1px solid red;
+    margin:10px;
+}
+```
+
+```html
+<body>
+    <div>文本内容</div>
+</body>
+```
+
+- 元素的实际长度为: 10px+1px+20px+200px+20px+1px+10px = 262px;
+
+![](http://img.mukewang.com/543b4cae0001b34304300350.jpg)
+
+##### 9.盒子模型--填充
+
+元素**内容**与**边框**之间是可以设置距离的,称之为**"填充"**.填充也可分为**上、右、下、左(顺时针)**
+
+```css
+div{padding:20px 10px 15px 30px;}
+```
+
+- 顺序不能搞混.
+- 可以分开写
+
+```css
+div{
+    padding-top:20px;
+    padding-right:10px;
+    padding-bottom:15px;
+    padding-left:30px;
+}
+```
+
+- 如果上右下左都填充10px. 则可以简写
+
+```css
+div{padding:10px;}
+```
+
+- 如果上下一样为10px, 左右一样为20px. 可以这么写
+
+```css
+div{padding:10px 20px;}
+```
+
+##### 10.盒子模型--边界
+
+元素与其他元素之间的距离可以使用边界(margin)来设置.边界也可分为上右下左
+
+```css
+div{margin:20px 10px 15px 30px;}
+```
+
+也可以分开写:
+
+```css
+div {
+    margin-top:20px;
+    margin-right:10px;
+    margin-bottom:15px;
+    margin-left:30px;
+}
+```
+
+- 如果上右下左都填充10px. 则可以简写
+
+```css
+div{margin:10px;}
+```
+
+- 如果上下一样为10px, 左右一样为20px. 可以这么写
+
+```css
+div{margin:10px 20px;}
+```
+### 六. CSS 布局模型
+
+布局模型和盒子模型一样都是 css 最基本、最核心的概念.
+但是布局模型是建立在盒子模型的基础之上,又不同于我们常说的 CSS 布局样式或 CSS 布局模板.
+
+CSS 包含3种基本的布局模型.
+
+- Flow(流动模型)
+- Layer(层模型)
+- Float(浮动模型)
+
+##### 1.流动模型(一)
+
+流动(Flow)是默认的网页布局模式.
+
+`2个典型特征`
+
+- 第1点: **块状元素**都会在所处的**包含元素内**`自上而下按顺序垂直`延伸分布,因为默认状态下,块状元素的宽度都是100%.实际上,块状元素都会以行的形式占据位置.
+- 第2点: 在流动模式下,**内联元素**都会在所处的包含元素内`从左到右水平`分布显示.
+
+##### 2.浮动模型
+
+因为块状元素默认霸占一行(100%宽度),如果想让两个块状元素并排显示,怎么办?
+
+任何元素在默认情况下是不能浮动的.但可以用 css 定义为浮动,如`div 、p 、table 、img`等元素都可以被定义为浮动.
+
+如下代码实现两个 div 元素一行显示
+
+```css
+div {
+    width:200px;
+    height:;200px;
+    border: 2px red solid;
+    float:left;// 左浮动
+}
+<div id="div1"></div>
+<div id="div2"></div>
+```
+
+效果图
+
+![](http://img.mukewang.com/540e62c60001c56a06760417.jpg)
+
+##### 3.层模型?
+
+如何让 html 元素在网页中精确定位,就像图像软件 PhotoShop 中的图层一样可以对每个图层能够精确定位操作.
+
+css 定义了一组定位(positioning)属性来支持层布局模型.
+
+`层模型由3种形式:`
+
+1. 绝对定位 (position: absolute)
+2. 相对定位 (position: relative)
+3. 固定定位 (position: fixed)
+
+##### 4.层面性--绝对定位
+
+```css
+position:absolute
+```
+
+- 作用
+    - 将元素从文档流中拖出来,然后使用left、right、top、bottom 属性相对于其**最接近的一个具有定位属性的父包含块**进行绝对定位.如果不存在这样的包含块,则相对于 body 元素,即相对于**浏览器窗口**.
+
+- 如,将 div 元素相对于浏览器窗口向右移动100px, 向下移动50px;
+
+```css
+div {
+    width:200px;
+    heigth:200px;
+    border:2px red solid;
+    position:absolute;
+    left:100px;
+    top:50px;
+}
+<div id="div1"></div>
+``` 
+
+效果
+
+![](http://img.mukewang.com/53a00b130001e86707360547.jpg)
+
+
+##### 5.层模型--相对定位
+
+```css
+position:relative
+```
+
+- 通过 left/right/top/bottom属性确定元素在**正常文档流中**的偏移位置.
+- 相对定位完成的过程
+    - 首先按 static(float)方式生成一个元素(并且元素像层一样浮动了起来)
+    - 然后相对于**以前的位置移动**.方向和幅度由left/right...这四个属性决定.**偏移前的位置保留不动**. 
+
+- 例: 相对于以前位置向下移动50px. 向右移动100px;
+
+```css
+<div id="div1"></div>
+
+#div1{
+    width:200px;
+    height:200px;
+    border:2px red solid;
+    position:relative;
+    left:100px;
+    top:50px;
+}
+```
+
+效果图
+
+![](http://img.mukewang.com/53a00d2b00015c4b06190509.jpg)
+
+##### 6.层模型--固定定位
+
+fixed: 表示固定定位,与 absolute 定位类型类似,但它相对移动的坐标是视图(屏幕内的网页窗口)本身.
+
+- 由于视图本身是固定的,它不会随浏览器的滚动条滚动二变化.
+
+##### 7.Relative 与 Absolutae 组合使用
+
+必须遵守的规范
+
+1. 参照定位的元素必须是相对定位元素的前辈元素
+
+```html
+<div id="box1"> <!--参照定位的元素-->
+
+    <div id="box2">相对参照元素进行定位</div><!--相对定位的元素-->
+    
+</div>
+```
+
+`box1是 box2的父元素(也是前辈元素)`
+2. 参照定位的元素必须加入`position:relative`
+
+```css
+#box1{
+    width:200px;
+    height:200px;
+    position:relative;
+}
+```
+3.定位元素加入`position:absolute`,便可以使用 top/bottom.. 这四个进行偏移定位了.
+
+```css
+#box2 {
+    position:absolute;
+    top:20px;
+    left:30px;
+}
+```
+
+`这样 box2就可以相对于父元素 box1定位了`
+
 
 
 
